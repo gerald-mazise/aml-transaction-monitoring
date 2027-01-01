@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="AML ProtoType — AI transaction monitoring with rules and machine learning" width="100%">
+  <img src="docs/banner.jpg" alt="AML ProtoType — AI transaction monitoring with rules and machine learning" width="100%">
 </p>
 
 <h1 align="center">AML ProtoType — AI Transaction Monitoring</h1>
@@ -17,6 +17,24 @@
   <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
   <img src="https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=0b1220" alt="React">
 </p>
+
+---
+
+## Screenshots
+
+Every image below is the **live app** running on the full 275,481-row dataset,
+captured at 1440×900. No mock-ups.
+
+| | |
+|:---:|:---:|
+| <img src="docs/screenshots/overview-dark.png" alt="Executive Overview dashboard in dark theme" width="100%"> | <img src="docs/screenshots/overview-light.png" alt="Executive Overview dashboard in light theme" width="100%"> |
+| **Executive Overview · dark** — KPIs, risk over time, severity mix, ensemble health | **Executive Overview · light** — the same view in light mode |
+| <img src="docs/screenshots/transactions.png" alt="Transaction Monitor table with risk, severity and signal badges" width="100%"> | <img src="docs/screenshots/explainability.png" alt="Explainability page with SHAP feature contributions" width="100%"> |
+| **Transactions** — filterable, paginated alert monitor with severity and ML signals | **Explainability** — per-transaction SHAP drivers (red up, blue down) |
+| <img src="docs/screenshots/model-vs-rules.png" alt="Model vs Rules overlap matrix and flag composition" width="100%"> | <img src="docs/screenshots/network.png" alt="Account Network graph coloured by risk" width="100%"> |
+| **Model vs Rules** — overlap matrix, flag composition, rule-score vs ML-probability space | **Network** — account graph coloured by risk to spot mule rings and layering |
+| <img src="docs/screenshots/business-insights.png" alt="Business Insights page with recommendations and risk by payment format" width="100%"> | <img src="docs/screenshots/investigation.png" alt="Investigation Report page with SAR-style preview and PDF export" width="100%"> |
+| **Business Insights** — structuring rate, Pareto concentration, cost and recommendations | **Investigation** — SAR-style report draft with editable notes and PDF export |
 
 ---
 
@@ -280,7 +298,9 @@ aml-prototype/
 ├── data/
 │   └── sample_transactions.csv # 5,000-row demo dataset
 ├── docs/
-│   └── banner.svg
+│   ├── banner.jpg              # project banner
+│   ├── architecture.svg        # architecture diagram
+│   └── screenshots/            # dashboard screenshots (this README)
 ├── .github/workflows/ci.yml    # backend tests + frontend build
 ├── start.bat                   # Windows one-click launcher
 ├── start.sh                    # macOS / Linux launcher
