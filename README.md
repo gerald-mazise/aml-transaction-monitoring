@@ -55,24 +55,9 @@ explainable AI and compliance operations fit together.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    CSV[("CSV dataset")] --> FE["Feature engineering"]
-    FE --> ENS["ML ensemble<br/>XGBoost 0.5 · Random Forest 0.3 · Logistic 0.2"]
-    FE --> RULES["Rule engine<br/>7 typology rules"]
-    ENS --> SCORE["Risk score & severity"]
-    RULES --> SCORE
-    ENS --> SHAP["SHAP explanations"]
-    SCORE --> GRAPH["NetworkX graph"]
-    SCORE --> INS["Business insights"]
-    SCORE --> PDF["PDF report"]
-    SCORE --> API["FastAPI<br/>REST API + SPA host"]
-    SHAP --> API
-    GRAPH --> API
-    INS --> API
-    PDF --> API
-    API --> UI["React dashboard<br/>7 modules"]
-```
+<p align="center">
+  <img src="docs/architecture.svg" alt="AML ProtoType architecture: CSV data flows through feature engineering into an ML ensemble and rule engine, feeding a risk score exposed by FastAPI and the React dashboard as SHAP explanations, a NetworkX graph, business insights and PDF reports." width="100%">
+</p>
 
 | Layer | Stack |
 |-------|-------|
