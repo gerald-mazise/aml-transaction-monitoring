@@ -1,0 +1,51 @@
+# ------------------------------------------------------------------
+# Python
+# ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ------------------------------------------------------------------
+# ML artifacts — regenerated automatically on first run
+# ------------------------------------------------------------------
+backend/artifacts/
+*.joblib
+
+# ------------------------------------------------------------------
+# Datasets — the bundled sample ships; the full dataset is not committed
+# Place the full dataset at data/HI_Large_workable.csv to use it.
+# ------------------------------------------------------------------
+data/*.csv
+!data/sample_transactions.csv
+
+# ------------------------------------------------------------------
+# Node / frontend (rebuilt by start.bat / start.sh)
+# ------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# ------------------------------------------------------------------
+# Environment & logs
+# ------------------------------------------------------------------
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# ------------------------------------------------------------------
+# Editors & OS
+# ------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

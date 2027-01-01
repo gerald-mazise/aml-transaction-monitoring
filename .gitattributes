@@ -1,0 +1,17 @@
+# Normalise text files to LF in the repository
+* text=auto eol=lf
+
+# Windows launchers should keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell scripts must be LF
+*.sh text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.avif binary
+*.pdf binary
+*.joblib binary

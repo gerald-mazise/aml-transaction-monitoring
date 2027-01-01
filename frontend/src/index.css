@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ambient app background with subtle radial glows */
+.app-bg {
+  background:
+    radial-gradient(1100px 600px at 8% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(139, 92, 246, 0.16), transparent 55%),
+    radial-gradient(800px 600px at 50% 120%, rgba(14, 165, 233, 0.12), transparent 60%);
+}
+
+.light .app-bg,
+:root:not(.dark) .app-bg {
+  background:
+    radial-gradient(1100px 600px at 8% -10%, rgba(14, 165, 233, 0.14), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(139, 92, 246, 0.12), transparent 55%),
+    radial-gradient(800px 600px at 50% 120%, rgba(56, 189, 248, 0.10), transparent 60%);
+}
+
+/* Glass surfaces */
+.glass {
+  background: rgba(17, 26, 46, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 8px 32px rgba(2, 8, 23, 0.35);
+}
+
+:root:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+}
+
+.glass-strong {
+  background: rgba(11, 18, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+:root:not(.dark) .glass-strong {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Soft hover lift */
+.lift {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.35s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 48px rgba(2, 8, 23, 0.45);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(120deg, #38bdf8, #818cf8 45%, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Pulse dot */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: rgba(74, 222, 128, 0.5);
+  animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Table row hover */
+.row-hover {
+  transition: background 0.2s ease;
+}
+.row-hover:hover {
+  background: rgba(56, 189, 248, 0.06);
+}
+
+/* Skeleton shimmer */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.06) 25%,
+    rgba(148, 163, 184, 0.16) 50%,
+    rgba(148, 163, 184, 0.06) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ------------------------------------------------------------------
+   Light-mode content overrides.
+   Keeps dark "chrome" (sidebar + topbar) but makes the main canvas
+   and glass cards readable with dark text. Gradient buttons/links
+   keep white text.
+------------------------------------------------------------------- */
+:root:not(.dark) .app-bg {
+  color: #0f172a;
+}
+:root:not(.dark) main .text-slate-100 {
+  color: #0f172a;
+}
+:root:not(.dark) main .text-slate-200 {
+  color: #1e293b;
+}
+:root:not(.dark) main .text-slate-300 {
+  color: #334155;
+}
+:root:not(.dark) main .text-slate-400 {
+  color: #64748b;
+}
+:root:not(.dark) main .text-white:not(button):not(a):not(svg) {
+  color: #0f172a;
+}
+/* Keep white text on gradient links (buttons keep their own text-white utility) */
+:root:not(.dark) main a.text-white {
+  color: #fff;
+}
+:root:not(.dark) main .glass-strong {
+  color: #0f172a;
+}
+
+/* ------------------------------------------------------------------
+   Recharts: readable tooltip text (dark tooltip in both themes) and
+   remove the grey hover-highlight shadow drawn behind bars/slices.
+------------------------------------------------------------------- */
+.recharts-default-tooltip {
+  color: #e2e8f0 !important;
+}
+.recharts-tooltip-label {
+  color: #94a3b8 !important;
+}
+.recharts-tooltip-item,
+.recharts-tooltip-item-name,
+.recharts-tooltip-item-value,
+.recharts-tooltip-item-separator {
+  color: #e2e8f0 !important;
+}
+.recharts-tooltip-cursor {
+  fill: transparent !important;
+  stroke: transparent !important;
+}
+
+/* Native select dropdown options readable in both themes */
+select option {
+  background: #0b1220;
+  color: #e2e8f0;
+}
+:root:not(.dark) select option {
+  background: #ffffff;
+  color: #0f172a;
+}
